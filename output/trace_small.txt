@@ -1,0 +1,138 @@
+
+==============================================================================
+MINI-COURIER PLANNER  |  DAA Capstone (ETCCDA302)
+==============================================================================
+Parcels file : data/parcels_small.csv  (12 parcels)
+Roads file   : data/edges_small.csv  (11 locations, 16 roads)
+Depot        : Depot
+Van capacity : 30 kg
+Sort method  : merge_sort   |   2-opt: on
+
+==============================================================================
+INPUT PARCELS (arrival order)
+==============================================================================
+  #  ID     Wt(kg)  Value  Deadline  Priority  Destination
+  1  P01         6     60      11:00         3  CyberHub
+  2  P02         4     40      13:00         2  Sector29
+  3  P03         9     75      12:00         2  GolfCourse
+  4  P04         3     30      15:00         1  Sector14
+  5  P05         7     50      11:00         1  Palam
+  6  P06         5     65      10:00         3  MGRoad
+  7  P07         8     45      16:00         1  Badshahpur
+  8  P08         2     25      14:00         2  DLFPhase3
+  9  P09        10     90      13:00         3  SohnaRoad
+ 10  P10         4     20      17:00         1  Udyog
+ 11  P11         3     35      12:00         2  CyberHub
+ 12  P12         6     55      11:00         2  Sector29
+
+==============================================================================
+ROAD NETWORK (adjacency list)
+==============================================================================
+Depot      -> Sector14(4), SohnaRoad(7), Udyog(5)
+Sector14   -> Depot(4), MGRoad(3), Sector29(4)
+SohnaRoad  -> Depot(7), GolfCourse(6), Badshahpur(4)
+Udyog      -> Depot(5), CyberHub(2), Palam(6)
+MGRoad     -> Sector14(3), Sector29(2), CyberHub(3)
+Sector29   -> Sector14(4), MGRoad(2), GolfCourse(5), Badshahpur(9)
+GolfCourse -> Sector29(5), DLFPhase3(4), SohnaRoad(6)
+CyberHub   -> MGRoad(3), Udyog(2), DLFPhase3(2)
+DLFPhase3  -> CyberHub(2), GolfCourse(4), Palam(7)
+Badshahpur -> SohnaRoad(4), Sector29(9)
+Palam      -> Udyog(6), DLFPhase3(7)
+
+==============================================================================
+PHASE 2a  |  PARCELS SORTED BY (deadline ASC, priority DESC)  - merge sort
+==============================================================================
+  #  ID     Wt(kg)  Value  Deadline  Priority  Destination
+  1  P06         5     65      10:00         3  MGRoad
+  2  P01         6     60      11:00         3  CyberHub
+  3  P12         6     55      11:00         2  Sector29
+  4  P05         7     50      11:00         1  Palam
+  5  P03         9     75      12:00         2  GolfCourse
+  6  P11         3     35      12:00         2  CyberHub
+  7  P09        10     90      13:00         3  SohnaRoad
+  8  P02         4     40      13:00         2  Sector29
+  9  P08         2     25      14:00         2  DLFPhase3
+ 10  P04         3     30      15:00         1  Sector14
+ 11  P07         8     45      16:00         1  Badshahpur
+ 12  P10         4     20      17:00         1  Udyog
+
+==============================================================================
+PHASE 2b  |  0/1 KNAPSACK DP  - which parcels fit in the van
+==============================================================================
+dp[i][c] = best value using first i parcels with capacity c
+
+item(w,v)        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25  26  27  28  29  30
+------------------------------------------------------------------------------------------------------------------------------------------
+0 (none)         0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+P06(5,65)        0   0   0   0   0  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65  65
+P01(6,60)        0   0   0   0   0  65  65  65  65  65  65 125 125 125 125 125 125 125 125 125 125 125 125 125 125 125 125 125 125 125 125
+P12(6,55)        0   0   0   0   0  65  65  65  65  65  65 125 125 125 125 125 125 180 180 180 180 180 180 180 180 180 180 180 180 180 180
+P05(7,50)        0   0   0   0   0  65  65  65  65  65  65 125 125 125 125 125 125 180 180 180 180 180 180 180 230 230 230 230 230 230 230
+P03(9,75)        0   0   0   0   0  65  65  65  65  75  75 125 125 125 140 140 140 180 180 180 200 200 200 200 230 230 255 255 255 255 255
+P11(3,35)        0   0   0  35  35  65  65  65 100 100 100 125 125 125 160 160 160 180 180 180 215 215 215 235 235 235 255 265 265 290 290
+P09(10,90)       0   0   0  35  35  65  65  65 100 100 100 125 125 125 160 160 160 180 190 190 215 215 215 235 250 250 255 270 270 290 305
+P02(4,40)        0   0   0  35  40  65  65  75 100 105 105 125 140 140 160 165 165 180 200 200 215 220 230 235 255 255 255 275 290 290 305
+P08(2,25)        0   0  25  35  40  65  65  90 100 105 125 130 140 150 165 165 185 190 200 205 225 225 240 245 255 260 280 280 290 300 315
+P04(3,30)        0   0  25  35  40  65  65  90 100 105 125 130 140 155 165 170 185 195 200 215 225 230 240 255 255 270 280 285 290 310 315
+P07(8,45)        0   0  25  35  40  65  65  90 100 105 125 130 140 155 165 170 185 195 200 215 225 230 240 255 255 270 280 285 290 310 315
+P10(4,20)        0   0  25  35  40  65  65  90 100 105 125 130 140 155 165 170 185 195 200 215 225 230 240 255 255 270 280 285 290 310 315
+
+Optimal value dp[n][W]      : 315
+Weight used                 : 30 / 30 kg
+Parcels selected            : 6 of 12
+Selected (priority order)   : P06, P01, P11, P09, P02, P08
+Left for next trip          : P12, P05, P03, P04, P07, P10
+Greedy (value/weight) value : 310  -> DP is better by 5
+
+==============================================================================
+PHASE 3a  |  DIJKSTRA SHORTEST DISTANCES (km) between depot and stops
+==============================================================================
+               Depot    MGRoad  CyberHub SohnaRoad  Sector29 DLFPhase3
+Depot              0         7         7         7         8         9
+MGRoad             7         0         3        13         2         5
+CyberHub           7         3         0        12         5         2
+SohnaRoad          7        13        12         0        11        10
+Sector29           8         2         5        11         0         7
+DLFPhase3          9         5         2        10         7         0
+
+==============================================================================
+PHASE 3b  |  NEAREST-NEIGHBOUR TSP ROUTE
+==============================================================================
+NN stop order : Depot -> MGRoad -> Sector29 -> CyberHub -> DLFPhase3 -> SohnaRoad -> Depot
+NN length     : 33 km
+2-opt order   : Depot -> Sector29 -> MGRoad -> CyberHub -> DLFPhase3 -> SohnaRoad -> Depot
+2-opt length  : 32 km  (saved 1 km)
+Exact optimum : 32 km (brute force)  -> route is 1.000x optimal
+
+Full road path (expanded with Dijkstra paths):
+  Depot -> Sector14 -> Sector29 -> MGRoad -> CyberHub -> DLFPhase3 -> GolfCourse -> SohnaRoad -> Depot
+
+==============================================================================
+DELIVERY SCHEDULE  (30 km/h, 6 min per stop, start 09:00)
+==============================================================================
+Seq  Parcel Stop            ETA  Deadline  Status
+  1  P02    Sector29      09:16     13:00  on time
+  2  P06    MGRoad        09:26     10:00  on time
+  3  P01    CyberHub      09:38     11:00  on time
+  4  P11    CyberHub      09:38     12:00  on time
+  5  P08    DLFPhase3     09:48     14:00  on time
+  6  P09    SohnaRoad     10:14     13:00  on time
+
+On time: 6/6
+
+==============================================================================
+PACKING PLAN  (Last-In-First-Out: first delivery loaded last, near the door)
+==============================================================================
+Load order: P09 , P08 , P11 , P01 , P06 , P02
+
+==============================================================================
+RUNTIME OF MAJOR STEPS
+==============================================================================
+1_sorting            0.021 ms    14.5%
+2_knapsack_dp        0.032 ms    22.0%
+3_dijkstra           0.060 ms    41.7%
+4_nn_tsp             0.015 ms    10.7%
+5_two_opt            0.016 ms    11.0%
+TOTAL                0.143 ms
+

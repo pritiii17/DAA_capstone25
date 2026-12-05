@@ -1,0 +1,13 @@
+parcel_id,weight,value,deadline,priority,destination
+P01,6,60,11,3,CyberHub
+P02,4,40,13,2,Sector29
+P03,9,75,12,2,GolfCourse
+P04,3,30,15,1,Sector14
+P05,7,50,11,1,Palam
+P06,5,65,10,3,MGRoad
+P07,8,45,16,1,Badshahpur
+P08,2,25,14,2,DLFPhase3
+P09,10,90,13,3,SohnaRoad
+P10,4,20,17,1,Udyog
+P11,3,35,12,2,CyberHub
+P12,6,55,11,2,Sector29

@@ -1,0 +1,17 @@
+from,to,distance_km
+Depot,Sector14,4
+Depot,SohnaRoad,7
+Depot,Udyog,5
+Sector14,MGRoad,3
+Sector14,Sector29,4
+Sector29,MGRoad,2
+Sector29,GolfCourse,5
+MGRoad,CyberHub,3
+CyberHub,Udyog,2
+CyberHub,DLFPhase3,2
+DLFPhase3,GolfCourse,4
+GolfCourse,SohnaRoad,6
+SohnaRoad,Badshahpur,4
+Badshahpur,Sector29,9
+Udyog,Palam,6
+Palam,DLFPhase3,7

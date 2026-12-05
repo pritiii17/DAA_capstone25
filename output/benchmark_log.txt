@@ -1,0 +1,112 @@
+
+[1] Sorting parcels
+  sorting   Merge sort                  n=100         0.140 ms  
+  sorting   Quick sort                  n=100         0.106 ms  
+  sorting   Python sorted() (Timsort)   n=100         0.010 ms  
+  sorting   Insertion sort              n=100         0.210 ms  
+  sorting   Merge sort                  n=500         0.773 ms  
+  sorting   Quick sort                  n=500         0.504 ms  
+  sorting   Python sorted() (Timsort)   n=500         0.080 ms  
+  sorting   Insertion sort              n=500         5.145 ms  
+  sorting   Merge sort                  n=1000        1.797 ms  
+  sorting   Quick sort                  n=1000        1.049 ms  
+  sorting   Python sorted() (Timsort)   n=1000        0.174 ms  
+  sorting   Insertion sort              n=1000       41.346 ms  
+  sorting   Merge sort                  n=2000        6.683 ms  
+  sorting   Quick sort                  n=2000        3.566 ms  
+  sorting   Python sorted() (Timsort)   n=2000        0.563 ms  
+  sorting   Insertion sort              n=2000      156.775 ms  
+  sorting   Merge sort                  n=5000       17.627 ms  
+  sorting   Quick sort                  n=5000        8.483 ms  
+  sorting   Python sorted() (Timsort)   n=5000        1.530 ms  
+  sorting   Merge sort                  n=10000      38.430 ms  
+  sorting   Quick sort                  n=10000      17.816 ms  
+  sorting   Python sorted() (Timsort)   n=10000       3.432 ms  
+
+[2] 0/1 Knapsack (capacity W = 200 kg)
+  knapsack  DP 2-D table O(nW)          n=25          0.324 ms  value=1664
+  knapsack  DP 1-D array O(W) space     n=25          0.222 ms  value=1664
+  knapsack  Greedy ratio (not optimal)  n=25          0.004 ms  value=1664
+  knapsack  DP 2-D table O(nW)          n=50          0.594 ms  value=2381
+  knapsack  DP 1-D array O(W) space     n=50          0.477 ms  value=2381
+  knapsack  Greedy ratio (not optimal)  n=50          0.006 ms  value=2370
+  knapsack  DP 2-D table O(nW)          n=100         1.135 ms  value=3343
+  knapsack  DP 1-D array O(W) space     n=100         0.840 ms  value=3343
+  knapsack  Greedy ratio (not optimal)  n=100         0.010 ms  value=3342
+  knapsack  DP 2-D table O(nW)          n=200         2.210 ms  value=4862
+  knapsack  DP 1-D array O(W) space     n=200         1.502 ms  value=4862
+  knapsack  Greedy ratio (not optimal)  n=200         0.021 ms  value=4849
+  knapsack  DP 2-D table O(nW)          n=400         4.178 ms  value=7089
+  knapsack  DP 1-D array O(W) space     n=400         2.955 ms  value=7089
+  knapsack  Greedy ratio (not optimal)  n=400         0.047 ms  value=7089
+  knapsack  DP 2-D table O(nW)          n=800         8.337 ms  value=8113
+  knapsack  DP 1-D array O(W) space     n=800         5.661 ms  value=8113
+  knapsack  Greedy ratio (not optimal)  n=800         0.117 ms  value=8110
+
+[3] Dijkstra single-source (about 3 roads per node)
+  dijkstra  Binary heap                 n=100         0.080 ms  E=299
+  dijkstra  Array scan                  n=100         0.270 ms  E=299
+  dijkstra  Binary heap                 n=250         0.217 ms  E=749
+  dijkstra  Array scan                  n=250         1.366 ms  E=749
+  dijkstra  Binary heap                 n=500         0.447 ms  E=1499
+  dijkstra  Array scan                  n=500         5.451 ms  E=1499
+  dijkstra  Binary heap                 n=1000        0.985 ms  E=2999
+  dijkstra  Array scan                  n=1000       21.662 ms  E=2999
+  dijkstra  Binary heap                 n=2000        2.430 ms  E=5999
+  dijkstra  Array scan                  n=2000      110.296 ms  E=5999
+  dijkstra  Binary heap                 n=5000        8.716 ms  E=14999
+
+[4] Route planning: nearest neighbour vs 2-opt
+  tsp       Nearest neighbour           n=10          0.005 ms  length=209
+  tsp       NN + 2-opt                  n=10          0.022 ms  length=203 saved=2.9%
+  tsp       Nearest neighbour           n=25          0.023 ms  length=513
+  tsp       NN + 2-opt                  n=25          0.170 ms  length=449 saved=12.5%
+  tsp       Nearest neighbour           n=50          0.076 ms  length=711
+  tsp       NN + 2-opt                  n=50          0.518 ms  length=647 saved=9.0%
+  tsp       Nearest neighbour           n=100         0.274 ms  length=1415
+  tsp       NN + 2-opt                  n=100         3.899 ms  length=1304 saved=7.8%
+  tsp       Nearest neighbour           n=150         0.631 ms  length=1785
+  tsp       NN + 2-opt                  n=150         8.023 ms  length=1609 saved=9.9%
+  tsp       Nearest neighbour           n=200         1.015 ms  length=1893
+  tsp       NN + 2-opt                  n=200         8.578 ms  length=1766 saved=6.7%
+    quality vs exact optimum (20 random instances each)
+  tsp_gap   NN % above optimum          n=4           3.129 %   
+  tsp_gap   2-opt % above optimum       n=4           0.051 %   
+  tsp_gap   NN % above optimum          n=5           3.975 %   
+  tsp_gap   2-opt % above optimum       n=5           0.125 %   
+  tsp_gap   NN % above optimum          n=6           5.195 %   
+  tsp_gap   2-opt % above optimum       n=6           0.699 %   
+  tsp_gap   NN % above optimum          n=7           5.016 %   
+  tsp_gap   2-opt % above optimum       n=7           0.453 %   
+  tsp_gap   NN % above optimum          n=8           5.657 %   
+  tsp_gap   2-opt % above optimum       n=8           0.655 %   
+
+[5] Full pipeline on bundled datasets
+  pipeline  1_sorting                   n=12          0.012 ms  small
+  pipeline  2_knapsack_dp               n=12          0.024 ms  small
+  pipeline  3_dijkstra                  n=12          0.039 ms  small
+  pipeline  4_nn_tsp                    n=12          0.004 ms  small
+  pipeline  5_two_opt                   n=12          0.007 ms  small
+  pipeline  TOTAL                       n=12          0.088 ms  small
+  pipeline  1_sorting                   n=150         0.204 ms  medium
+  pipeline  2_knapsack_dp               n=150         0.952 ms  medium
+  pipeline  3_dijkstra                  n=150         1.931 ms  medium
+  pipeline  4_nn_tsp                    n=150         0.045 ms  medium
+  pipeline  5_two_opt                   n=150         0.244 ms  medium
+  pipeline  TOTAL                       n=150         3.376 ms  medium
+  pipeline  1_sorting                   n=1500        2.980 ms  large
+  pipeline  2_knapsack_dp               n=1500       23.507 ms  large
+  pipeline  3_dijkstra                  n=1500       64.618 ms  large
+  pipeline  4_nn_tsp                    n=1500        1.062 ms  large
+  pipeline  5_two_opt                   n=1500        7.935 ms  large
+  pipeline  TOTAL                       n=1500      100.102 ms  large
+
+Knapsack: DP optimum vs greedy value
+  n=25    DP=1664   greedy=1664   greedy loses 0
+  n=50    DP=2381   greedy=2370   greedy loses 11
+  n=100   DP=3343   greedy=3342   greedy loses 1
+  n=200   DP=4862   greedy=4849   greedy loses 13
+  n=400   DP=7089   greedy=7089   greedy loses 0
+  n=800   DP=8113   greedy=8110   greedy loses 3
+
+Saved /home/claude/mini-courier-planner/output/benchmark_results.csv and charts in /home/claude/mini-courier-planner/output
