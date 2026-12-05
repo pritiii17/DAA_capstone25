@@ -1,0 +1,21 @@
+test_against_bellman_ford_random (tests.test_algorithms.TestDijkstra.test_against_bellman_ford_random) ... ok
+test_negative_weight_rejected (tests.test_algorithms.TestDijkstra.test_negative_weight_rejected) ... ok
+test_small_known_graph (tests.test_algorithms.TestDijkstra.test_small_known_graph) ... ok
+test_unreachable_node (tests.test_algorithms.TestDijkstra.test_unreachable_node) ... ok
+test_against_brute_force (tests.test_algorithms.TestKnapsack.test_against_brute_force) ... ok
+test_greedy_can_be_wrong (tests.test_algorithms.TestKnapsack.test_greedy_can_be_wrong) ... ok
+test_nothing_fits (tests.test_algorithms.TestKnapsack.test_nothing_fits) ... ok
+test_textbook_example (tests.test_algorithms.TestKnapsack.test_textbook_example) ... ok
+test_random_end_to_end (tests.test_algorithms.TestPipeline.test_random_end_to_end) ... ok
+test_small_dataset_end_to_end (tests.test_algorithms.TestPipeline.test_small_dataset_end_to_end) ... ok
+test_tours_valid_and_never_beat_optimum (tests.test_algorithms.TestRoute.test_tours_valid_and_never_beat_optimum) ... ok
+test_already_sorted_and_reversed (tests.test_algorithms.TestSorting.test_already_sorted_and_reversed) ... ok
+test_input_not_modified (tests.test_algorithms.TestSorting.test_input_not_modified) ... ok
+test_merge_sort_is_stable (tests.test_algorithms.TestSorting.test_merge_sort_is_stable) ... ok
+test_numbers_match_builtin (tests.test_algorithms.TestSorting.test_numbers_match_builtin) ... ok
+test_parcel_order_deadline_then_priority (tests.test_algorithms.TestSorting.test_parcel_order_deadline_then_priority) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.071s
+
+OK
